@@ -1,5 +1,8 @@
 # Regions of Tyria (Chinese locale fork)
 
+When upgrading, exit Guild Wars 2 and back up the addon data. Rename `addons/TyrianRegions/` to `addons/regions-of-tyria/` before loading the new DLL. If both directories exist, compare their contents before moving files.
+
+
 Nexus addon for Guild Wars 2 that shows continent, region, map, and sector names when you cross a border, plus an optional on-screen widget.
 
 This repository is a fork of [https://github.com/HeavyMetalPirate/GW2Nexus-RegionsOfTyria](https://github.com/HeavyMetalPirate/GW2Nexus-RegionsOfTyria). The original addon and its racial fonts, popup, and widget design are HeavyMetalPirate's work. This fork exists **primarily to add Chinese locale support** (`zh`): Chinese map data, CJK font fallback, and a Chinese option in Nexus settings.
@@ -18,7 +21,7 @@ It is an unofficial port of the BlishHUD module [bhm-zone-display](https://githu
 
 ## Install
 
-Install from the [Releases](https://github.com/woaihsw/GW2Nexus-RegionsOfTyria/releases) page (`RegionsDisplay.dll`) or let Nexus update from `https://github.com/woaihsw/GW2Nexus-RegionsOfTyria`.
+Install from the [Releases](https://github.com/woaihsw/gw2-regions-of-tyria/releases) page (`regions-of-tyria.dll`) or let Nexus update from `https://github.com/woaihsw/gw2-regions-of-tyria`.
 
 Every push and pull request builds the DLL and runs `tests/addon_units`. A GitHub Release is created only when you push a tag that **exactly matches** `AddonDef.Version` in `src/entry.cpp` (for example `1.5.1.5`, no `v` prefix):
 
@@ -29,7 +32,7 @@ bump AddonDef.Version
 → git push origin 1.5.1.5
 ```
 
-Packed fonts and map JSON extract into `<GW2Install>/addons/TyrianRegions` on first launch or when the packed resource version changes.
+Packed fonts and map JSON extract into `<GW2Install>/addons/regions-of-tyria` on first launch or when the packed resource version changes.
 
 Chinese map glyphs no longer register fonts or inject the map-name character set into Nexus's shared font atlas. The addon prepares characters from the effective map names for each loaded locale (bundled data merged with its API cache), display templates, and sample/WvW labels. It shares matching face/size combinations and reuses actual host glyphs for non-CJK text. The existing racial fonts still use Nexus's font service. A hot upgrade clears this addon's legacy localization seed once; subsequent API supplements do not touch the shared atlas.
 
@@ -48,7 +51,7 @@ Nexus options for this addon cover:
 5. Per-race display formats, sizes, colors, and borders (`@c` continent, `@r` region, `@m` map, `@s` sector)
 6. Reload or reset packed fonts
 
-Custom fonts live in `<GW2Install>/addons/TyrianRegions`:
+Custom fonts live in `<GW2Install>/addons/regions-of-tyria`:
 
 - Readable text: `font_<race>.ttf`
 - Fade animation: `fonts_<race>_anim.ttf`

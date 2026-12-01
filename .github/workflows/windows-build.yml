@@ -62,8 +62,8 @@ jobs:
       - name: Upload DLL artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RegionsDisplay
-          path: x64/RegionsDisplay.dll
+          name: regions-of-tyria
+          path: x64/regions-of-tyria.dll
           if-no-files-found: error
 
   release:
@@ -77,15 +77,15 @@ jobs:
       - name: Download DLL
         uses: actions/download-artifact@v4
         with:
-          name: RegionsDisplay
+          name: regions-of-tyria
           path: release-dll
 
       - name: Flatten DLL path
         run: |
           set -euo pipefail
-          dll="$(find release-dll -name 'RegionsDisplay.dll' | head -n 1)"
+          dll="$(find release-dll -name 'regions-of-tyria.dll' | head -n 1)"
           test -n "$dll"
-          cp "$dll" RegionsDisplay.dll
+          cp "$dll" regions-of-tyria.dll
 
       - name: Require tag to match AddonDef.Version
         id: version
@@ -117,7 +117,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          files: RegionsDisplay.dll
+          files: regions-of-tyria.dll
           generate_release_notes: true
           make_latest: true
           fail_on_unmatched_files: true

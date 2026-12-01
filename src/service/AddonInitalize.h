@@ -111,7 +111,7 @@ static bool extractPackedMaps(const std::string& pathFolder) {
 }
 
 static void unpackResource(const int resourceName, const std::string& resourceType, const std::string& targetFileName, bool overwrite = true) {
-	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_NAME);
+	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_ID);
 	std::string outputPath = pathFolder + "/" + targetFileName;
 	if (fs::exists(outputPath) && !overwrite) {
 		return;

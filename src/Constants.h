@@ -2,6 +2,7 @@
 #define CONSTANTS_H
 
 static const char* ADDON_NAME = "TyrianRegions";
+static const char* ADDON_ID = "regions-of-tyria";
 static const char* ADDON_NAME_LONG = "Regions Of Tyria";
 static const char* KB_MFA = "KB_TYRIAN_REGION_DEBUGGER";
 

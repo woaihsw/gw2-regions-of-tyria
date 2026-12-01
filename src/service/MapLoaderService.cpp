@@ -223,7 +223,7 @@ void MapLoaderService::requestMapFromAPI(std::string locale, int mapId) {
 void MapLoaderService::loadAlliancesFromStorage() {
 	try {
 		// Get addon directory
-		std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_NAME);
+		std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_ID);
 		// Create folder if not exist
 		if (!fs::exists(pathFolder)) {
 			try {
@@ -315,7 +315,7 @@ void MapLoaderService::unpackMaps() {
 		return;
 	}
 
-	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_NAME);
+	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_ID);
 	// Create folder if not exist
 	if (!fs::exists(pathFolder)) {
 		try {

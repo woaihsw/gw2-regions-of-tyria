@@ -114,11 +114,11 @@ extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
 {
 	AddonDef.Signature = -126452345; // set to random unused negative integer
 	AddonDef.APIVersion = NEXUS_API_VERSION;
-	AddonDef.Name = "Regions Of Tyria";
+	AddonDef.Name = "Regions of Tyria";
 	AddonDef.Version.Major = 1;
 	AddonDef.Version.Minor = 5;
 	AddonDef.Version.Build = 1;
-	AddonDef.Version.Revision = 8;
+	AddonDef.Version.Revision = 9;
 	AddonDef.Author = "HeavyMetalPirate.2695";
 	AddonDef.Description = "Chinese-locale fork of Regions of Tyria: displays the current sector whenever you cross borders.";
 	AddonDef.Load = AddonLoad;
@@ -126,7 +126,7 @@ extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
 	AddonDef.Flags = EAddonFlags_None;
 
 	AddonDef.Provider = EUpdateProvider_GitHub;
-	AddonDef.UpdateLink = "https://github.com/woaihsw/GW2Nexus-RegionsOfTyria";
+	AddonDef.UpdateLink = "https://github.com/woaihsw/gw2-regions-of-tyria";
 
 	return &AddonDef;
 }
@@ -763,7 +763,7 @@ void loadFont(std::string id, float size, std::string filename) {
 }
 
 void loadFonts() {
-	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_NAME);
+	std::string pathFolder = APIDefs->Paths.GetAddonDirectory(ADDON_ID);
 	loadFont("ROT_FONT_GENERIC_SMALL", settings.fontSettings[0].smallFontSize, (pathFolder + "/font_generic.ttf").c_str());
 	loadFont("ROT_FONT_GENERIC_LARGE", settings.fontSettings[0].largeFontSize, (pathFolder + "/font_generic.ttf").c_str());
 	loadFont("ROT_FONT_GENERIC_WIDGET", settings.fontSettings[0].widgetFontSize, (pathFolder + "/font_generic.ttf").c_str());
