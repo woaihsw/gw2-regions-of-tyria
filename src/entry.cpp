@@ -118,7 +118,7 @@ extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
 	AddonDef.Version.Major = 1;
 	AddonDef.Version.Minor = 5;
 	AddonDef.Version.Build = 1;
-	AddonDef.Version.Revision = 9;
+	AddonDef.Version.Revision = 10;
 	AddonDef.Author = "HeavyMetalPirate.2695";
 	AddonDef.Description = "Chinese-locale fork of Regions of Tyria: displays the current sector whenever you cross borders.";
 	AddonDef.Load = AddonLoad;
@@ -382,7 +382,7 @@ void AddonRender()
 		if (ImGui::Begin("Font version upgraded", nullptr, flags)) {
 			ImGui::TextWrapped("Fonts for Regions of Tyria have been updated to a new version. Do you want to upgrade your local installation?");
 			ImGui::TextColored({ 255,0,0,1 }, "Warning: Upgrading the fonts will overwrite changes you made to the font files!");
-			ImGui::TextWrapped("You can backup your current fonts by copying the TTF files in your <GW2-Install>/addons/TyrianRegions folder.");
+			ImGui::TextWrapped("You can backup your current fonts by copying the TTF files in your <GW2-Install>/addons/regions-of-tyria folder.");
 
 			if (ImGui::Button("Yes, I want to upgrade")) {
 				UnpackFonts(true);
@@ -657,7 +657,7 @@ void AddonOptions()
 			showTemplate[selectedShowTemplate] = true;
 		}
 	}
-	ImGui::TextWrapped("To use custom fonts, navigate to your <GW2Install>/addons/TyrianRegions folder. Inside this folder, replace the existing *.ttf files with the fonts of your liking.");
+	ImGui::TextWrapped("To use custom fonts, navigate to your <GW2Install>/addons/regions-of-tyria folder. Inside this folder, replace the existing *.ttf files with the fonts of your liking.");
 	ImGui::TextWrapped("Font files in the pattern 'font_*.ttf' are used for the actual text display, fonts in the pattern 'fonts_*_anim.ttf' are used for the animation phase.");
 	ImGui::TextWrapped("Use the button 'Reset fonts to default' to unpack all font files again, overwriting any pre-existing ones in the addon folder.");
 	if (ImGui::Button("Reset fonts to default")) {
